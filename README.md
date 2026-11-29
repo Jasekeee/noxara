@@ -14,7 +14,7 @@
   <img alt="Status: archived" src="https://img.shields.io/badge/status-archived-lightgrey">
 </p>
 
-> **Status: archived after the NEAR Hackathon.** Ranked play closed early on 2026-11-29, after judging ended; no player NEAR was at stake (every storage deposit was paid by the project's own relayer). On-chain features were live on NEAR mainnet from 2026-11-14 to 2026-11-29; the transactions below stay on chain. The site is now a practice-only build: no wallet, no relayer, no calls to NEAR. The mainnet contract is being wound down and its storage NEAR returned to the owner.
+> **Status: archived after the NEAR Hackathon.** Ranked play closed early on 2026-11-29, after judging ended; no player NEAR was at stake (every storage deposit was paid by the project's own relayer). On-chain features were live on NEAR mainnet from 2026-11-14 to 2026-11-29; the transactions below stay on chain. The site is now a practice-only build: no wallet, no relayer, no calls to NEAR. On 2026-11-29 the mainnet contract was wound down: the game code and its state were replaced by a 796-byte clean-up program and the storage NEAR went back to the owner (the name `noxara.near` is kept).
 
 <p align="center"><b>▶ Play the practice build: <a href="https://playnoxara.vercel.app">https://playnoxara.vercel.app</a></b> (no wallet, no sign-up)</p>
 
@@ -33,8 +33,10 @@ Every ranked match was seeded on chain, re-verified by replaying its inputs, and
 | Reviewed season-extension upgrade, code sha256 `2c85142b…` (first release `d734724f…`) | [`BRLkqYPr…`](https://nearblocks.io/txns/BRLkqYPrbmXUQbwzhaUPC5AmM7SWa9ybd31z8UbQp63k) |
 | A settled match (`settle_match`: placements, kills, result hash, input-log hash) | [`3fBKspfL…`](https://nearblocks.io/txns/3fBKspfLP66JFX3WvXFQ3QGk37rmKi3Jqb8s2FNgaJKM) |
 | Nine keyless AI fighters + the House (no access keys: only contract rules moved their NOX) | [`brindle.noxara.near`](https://nearblocks.io/address/brindle.noxara.near), [`tallow.noxara.near`](https://nearblocks.io/address/tallow.noxara.near), … |
+| Wind-down 1/2: relayer account deleted, 0.970012 NEAR back to the owner (2026-11-29) | [`G45AK9XL…`](https://nearblocks.io/txns/G45AK9XLvoVSTpXoWTHc2KN2B4WtAwYfMrUm8PqiDrUR) |
+| Wind-down 2/2: one all-or-nothing tx replaced the game with [`contracts/cleaner`](contracts/cleaner/cleaner.wat), removed all 101 state entries and returned 5.612607 NEAR (2026-11-29) | [`F4fZ5GjA…`](https://nearblocks.io/txns/F4fZ5GjAyjU35Y9Az2YZdUQ82WRa24zAK8ibZzotLp9x) |
 
-Totals read from the contract on 2026-11-29: 21 matches started, 10 settled, 2,900 NOX minted at genesis and nothing minted after it. The testnet rehearsal contract (`royale.br-7e8492.testnet`) was the staging environment.
+Totals read from the contract on 2026-11-29, before the wind-down: 21 matches started, 10 settled, 2,900 NOX minted at genesis and nothing minted after it. The testnet rehearsal contract (`royale.br-7e8492.testnet`) was the staging environment.
 
 ## 60-second judge path (as it worked during judging)
 Today the site is practice-only: press **PLAY** and the match runs entirely in your browser. During judging it worked like this:
