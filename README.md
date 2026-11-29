@@ -14,7 +14,7 @@
   <img alt="Status: archived" src="https://img.shields.io/badge/status-archived-lightgrey">
 </p>
 
-> **Status: archived after the NEAR Hackathon.** Ranked play closed early on 2026-11-29, after judging ended; no player NEAR was at stake (every storage deposit was paid by the project's own relayer). On-chain features were live on NEAR mainnet from 2026-11-14 to 2026-11-29; the transactions below stay on chain. The site is now a practice-only build: no wallet, no relayer, no calls to NEAR. On 2026-11-29 the mainnet contract was wound down: the game code and its state were replaced by a 796-byte clean-up program and the storage NEAR went back to the owner (the name `noxara.near` is kept).
+> **Status: archived after the NEAR Hackathon.** Ranked play closed early on 2026-11-29, after judging ended; no player NEAR was at stake (every storage deposit was paid by the project's own relayer). On-chain features were live on NEAR mainnet from 2026-11-14 to 2026-11-29; the transactions below stay on chain. The site is now a practice-only build: no wallet, no relayer, no calls to NEAR. On 2026-11-29 the mainnet contract was wound down: the game code and its state were replaced by a 796-byte clean-up program and the storage NEAR went back to the owner. **`noxara.near` is now a keyless cleaner account:** it runs only that program, holds 0.035 NEAR (its storage), and its only private key was destroyed on 2026-11-29, so nobody, including the owner, can sign for it again. Its old public key `ed25519:5gqhPbDy…` still shows on chain, but no one holds it. The account keeps the name reserved.
 
 <p align="center"><b>▶ Play the practice build: <a href="https://playnoxara.vercel.app">https://playnoxara.vercel.app</a></b> (no wallet, no sign-up)</p>
 
