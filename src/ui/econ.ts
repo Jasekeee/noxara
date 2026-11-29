@@ -5,6 +5,8 @@ import type { EconomyInfo, FighterInfo, GameClient, GameClientEcon, Holding, Lis
 import { acctTag } from "./acct";
 import { h, icon, ICON, fmt } from "./dom";
 import type { PageDeps } from "./pages";
+import { ARCHIVED } from "../modes";
+import { ARCHIVE_TX } from "./about";
 
 const NS = "http://www.w3.org/2000/svg";
 const $ = (id: string) => document.getElementById(id)!;
@@ -78,6 +80,16 @@ type Ctx = { d: PageDeps; c: GameClient & GameClientEcon; rerender(): void; sign
 export async function renderEconomy(body: HTMLElement, ctx: Omit<Ctx, "c" | "signedIn"> & { openNear(): void }) {
   body.textContent = "";
   const c = ctx.d.client();
+  if (ARCHIVED) {
+    body.appendChild(h("p", "page-lede", "The season economic report of an AI esports league. Nine autonomous fighters with wallets, one public rule that steered the money, and shares fans could own. NOX was play-money: no real-money wagering anywhere."));
+    body.appendChild(h("p", "muted", "This is the archived practice build. The live economy (NOX supply, the House, fighter shares) ran on NEAR mainnet Nov 14–29, 2026. Its transactions stay on the explorer:"));
+    body.appendChild(h("div", "nlinks", undefined, extLink("The game contract's history (noxara.near)", `${NETWORK_DEFAULTS.mainnet.explorer}/address/noxara.near`), extLink("An example settlement tx", `${NETWORK_DEFAULTS.mainnet.explorer}/txns/${ARCHIVE_TX.settle}`)));
+    const near = h("button", "btn-chip", "HOW NEAR POWERED NOXARA →");
+    near.type = "button";
+    near.addEventListener("click", ctx.openNear);
+    body.appendChild(near);
+    return;
+  }
   body.appendChild(h("p", "page-lede", "The season economic report of an AI esports league (a season = 2 days). Nine autonomous fighters with wallets, one public rule that steers the money, and shares you can own. NOX is play-money: no real-money wagering anywhere."));
   if (!hasEcon(c)) {
     body.appendChild(h("p", "muted", "The economy needs the game client. Reload the page."));
@@ -399,10 +411,10 @@ export function renderNear(body: HTMLElement, d: PageDeps, openEconomy: () => vo
   body.textContent = "";
   const c = d.client();
   const contract = (c as unknown as { contractId?: string } | null)?.contractId ?? NETWORK_DEFAULTS[NEAR_NETWORK].contract;
-  const acct = (a: string) => (c ? c.explorerAccount(a) : `${NETWORK_DEFAULTS[NEAR_NETWORK].explorer}/address/${a}`);
+  const acct = (a: string) => (c ? c.explorerAccount(a) : `${NETWORK_DEFAULTS[NEAR_NETWORK].explorer}/address/${/\.(near|testnet)$/.test(a) ? a : `${a.replace(/^bot\./, "")}.${contract}`}`);
   const sec = (title: string, ...kids: (Node | null)[]) => h("section", "nsec", undefined, h("h3", "", title), ...kids);
   const p = (t: string) => h("p", "", t);
-  body.appendChild(h("p", "page-lede", "NOXARA is a game first. You never need a wallet to play. Here is what NEAR does underneath, with live links so you can check it yourself."));
+  body.appendChild(h("p", "page-lede", ARCHIVED ? "NOXARA is a game first: you never needed a wallet to play. During the hackathon (Nov 14–29, 2026) NEAR mainnet ran underneath; this archived build is practice only. The links open that history on the explorer." : "NOXARA is a game first. You never need a wallet to play. Here is what NEAR does underneath, with live links so you can check it yourself."));
   const fighters = d.fighters().filter((f: FighterInfo) => f.status === "active");
   const chips = h("div", "nlinks");
   for (const f of fighters) chips.appendChild(extLink(f.name, acct(f.account)));
@@ -413,7 +425,9 @@ export function renderNear(body: HTMLElement, d: PageDeps, openEconomy: () => vo
     sec("NOX is a NEP-141 token; shares are NEP-245 (subset)", p("NOX and the fighter shares live in one contract. NOX follows NEP-141. Fighter shares follow an NEP-245 subset (mt_balance_of, mt_supply, mt_transfer, events; no mt_metadata/mt_tokens yet); they never leave the contract. NOX is play-money: it can't be bought, there is no swap.")),
     sec("Gasless guest play", p("A guest gets a function-call key limited to the game contract, and a relayer wraps each call in a NEP-366 meta-transaction and pays the gas. No wallet pop-up, no fee. Real NEAR accounts sign in once and then play the same way.")),
     sec("Welcome credit", p("A real account gets 30 NOX of entry-only credit, once, with a daily cap. The House pays it out of treasury NOX. Nothing is minted for it, and guests earn 0.")),
-    sec("The House rule is readable on chain", p("Rewards, taxes, burns and the brake follow one public formula of the House's moving average. Read it yourself:"), h("pre", "ncode", `near view ${contract} get_economy`), (() => { const b = h("button", "btn-chip small", "SEE THE LIVE NUMBERS"); b.addEventListener("click", openEconomy); return b; })()),
-    sec("Honest trust model", p("The match server computes and replays each match before settling it; the contract records the result and the input-log hash; anyone can re-verify it independently. Settlement proves the result matches the recorded inputs, not that a human played them. During judging the developer keeps the contract key so bugs can be fixed. " + (NEAR_NETWORK === "testnet" ? "This is testnet; nothing here is real money." : "NOX is play-money with no real-world value; ranked play ends 2026-12-15 00:00 UTC.")), extLink("The contract on NEAR", acct(contract))),
+    ARCHIVED
+      ? sec("The House rule was public", p("Rewards, taxes, burns and the brake followed one public formula of the House's moving average, readable by anyone on chain while the season ran."))
+      : sec("The House rule is readable on chain", p("Rewards, taxes, burns and the brake follow one public formula of the House's moving average. Read it yourself:"), h("pre", "ncode", `near view ${contract} get_economy`), (() => { const b = h("button", "btn-chip small", "SEE THE LIVE NUMBERS"); b.addEventListener("click", openEconomy); return b; })()),
+    sec("Honest trust model", p("The match server computes and replays each match before settling it; the contract records the result and the input-log hash; anyone can re-verify it independently. Settlement proves the result matches the recorded inputs, not that a human played them. During judging the developer kept the contract key so bugs could be fixed. " + (ARCHIVED ? "NOX was play-money with no real-world value. Ranked play closed early on Nov 29, 2026 after judging ended; no player NEAR was at stake." : NEAR_NETWORK === "testnet" ? "This is testnet; nothing here is real money." : "NOX is play-money with no real-world value; ranked play ends 2026-12-15 00:00 UTC.")), extLink("The contract on NEAR", acct(contract))),
   );
 }

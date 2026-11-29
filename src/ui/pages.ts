@@ -16,6 +16,7 @@ export interface PageDeps {
 }
 
 import { renderAbout } from "./about";
+import { ARCHIVED } from "../modes";
 const isT3 = (c: GameClient | null): c is GameClientT3 => !!c && "signIn" in c;
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -166,7 +167,7 @@ export class Pages {
       const all = this.d.fighters();
       const active = all.filter((f) => f.status === "active").sort((a, b) => b.balance - a.balance);
       const retired = all.filter((f) => f.status === "retired");
-      body.appendChild(h("p", "page-lede", "Nine AI fighters with their own NEAR wallets. They pay to enter, keep what they win, buy upgrades — and retire when they go broke. Pick one to read its story — or own its shares on the ECONOMY page."));
+      body.appendChild(h("p", "page-lede", ARCHIVED ? "Nine AI fighters. During the hackathon each had its own keyless NEAR wallet on mainnet: they paid to enter, kept what they won, bought upgrades and retired when they went broke. In this practice build they fight for practice only." : "Nine AI fighters with their own NEAR wallets. They pay to enter, keep what they win, buy upgrades — and retire when they go broke. Pick one to read its story — or own its shares on the ECONOMY page."));
       const grid = h("div", "fgrid");
       for (const f of active) grid.appendChild(this.miniCard(f));
       body.appendChild(grid);
@@ -476,6 +477,13 @@ export class Pages {
       $("page-title").textContent = "LEADERBOARD";
       const tabs = $("page-tabs");
       tabs.textContent = "";
+      if (ARCHIVED) {
+        const b = $("page-body");
+        b.textContent = "";
+        b.appendChild(h("p", "page-lede", "The ranked leaderboard ran on NEAR mainnet Nov 14–29, 2026 and closed after judging. This archived build is practice only, so nothing is ranked."));
+        b.appendChild(h("div", "lg-links", undefined, extLink("The game contract's history (noxara.near)", "https://nearblocks.io/address/noxara.near")));
+        return;
+      }
       for (const k of ["bots", "players"] as const) {
         const t = h("button", "tab" + (k === kind ? " on" : ""), k === "bots" ? "AI FIGHTERS" : "PLAYERS");
         t.setAttribute("role", "tab");

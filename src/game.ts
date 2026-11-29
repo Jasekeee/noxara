@@ -31,7 +31,7 @@ import { Coach } from "./ui/coach";
 import { specsFromFighters } from "./net/roster";
 import { Social } from "./ui/challenge";
 import { fmt } from "./ui/dom";
-import { BIG_ISLAND_ENABLED } from "./modes";
+import { ARCHIVED, BIG_ISLAND_ENABLED } from "./modes";
 import { getMode, setBoardOpener } from "./ui/titlemenu";
 import { TRAILER, trailerCamera, trailerTimeScale } from "./trailer";
 
@@ -43,8 +43,8 @@ const AUTOPLAY = params.has("autoplay");
 const SKIP_TITLE = params.get("bots") === "1";
 const CAM_DIST = Number(params.get("cam") ?? 0) || 0;
 const MOCK = params.has("mock");
-/** ?offline: the whole session stays local (no network at all), like ?seed. */
-const OFFLINE = params.has("offline");
+/** ?offline (and every archived build, src/modes.ts): the whole session stays local (no network at all), like ?seed. */
+const OFFLINE = params.has("offline") || ARCHIVED;
 /** ?map=big: local matches are played on Big Island (tests / FPS runs) */
 const BIG_PARAM = BIG_ISLAND_ENABLED && params.get("map") === "big";
 const SPEED = Math.max(0.25, Math.min(16, Number(params.get("speed") ?? 1) || 1));
@@ -276,11 +276,12 @@ const rosterFresh = () => {
 
 async function refreshLobby() {
   const mode = $("net-mode");
-  if (!mode.classList.contains("chain")) setNet(mode, "Connecting…", "Connecting to the island…");
+  if (!mode.classList.contains("chain") && !ARCHIVED) setNet(mode, "Connecting…", "Connecting to the island…");
   const c = await clientP;
   if (!c) {
     setNetRetry(false);
-    setNet(mode, "Practice · not ranked", "Practice match: results aren't ranked.");
+    if (ARCHIVED) setNet(mode, "Practice build", "Hackathon build: practice only. Nothing is recorded on chain.");
+    else setNet(mode, "Practice · not ranked", "Practice match: results aren't ranked.");
     if (!fighters.length) fighters = localFighters();
     if (portraits.length) { renderLobby($("roster"), fighters, portraits, null); rosterFresh(); }
     await refreshAccount();
@@ -1716,7 +1717,7 @@ const mark = (n: string) => performance.mark(`br:${n}`);
 async function boot() {
   mark("boot");
   lobbySkeleton($("roster"));
-  showCachedRoster();
+  if (!ARCHIVED) showCachedRoster(); // archived: no stale chain balances from an earlier visit
   void clientP.then(() => refreshLobby());
   const fill = $("loadfill");
   await loadAll((p) => (fill.style.width = `${Math.round(p * 100)}%`));
@@ -1748,7 +1749,7 @@ async function boot() {
   await nextFrame();
   portraits = await makePortraits(renderer);
   hud.portraits = portraits;
-  if (!fighters.length && $("roster").classList.contains("updating")) showCachedRoster(); // re-paint with portraits
+  if (!ARCHIVED && !fighters.length && $("roster").classList.contains("updating")) showCachedRoster(); // re-paint with portraits
   if (fighters.length) {
     renderLobby($("roster"), fighters, portraits, prevSnap);
     fillSparks($("roster"), sparks);

@@ -6,6 +6,7 @@
 // "offline": local seed + t1Roster(), local XP, the game stays fully playable.
 import type { BotMarket, CreateGameClient, EconomyInfo, FighterEvent, FighterInfo, GameClientEcon, GameClientT3, Holding, Listing, SeasonRow, ShareMarketRow, LeaderRow, Payout, Progress, SettleResult, Sponsorship, StartResult } from "./api";
 import { truncAcct } from "./acctname";
+import { ARCHIVED } from "../modes";
 import { levelProgress, unlocksForLevel, upgradesForLevel, xpForMatch } from "../sim/progression";
 import { SIM_VERSION, type MatchConfig, type MatchRecord, type Personality } from "../sim/types";
 import { t1Roster } from "../sim/roster";
@@ -18,7 +19,8 @@ export const NETWORK_DEFAULTS = {
   testnet: { rpc: "https://test.rpc.fastnear.com", contract: "royale.br-7e8492.testnet", explorer: "https://testnet.nearblocks.io", wallet: "https://testnet.mynearwallet.com" },
   mainnet: { rpc: "https://free.rpc.fastnear.com", contract: "noxara.near", explorer: "https://nearblocks.io", wallet: "https://app.mynearwallet.com" },
 } as const;
-const NET = (env.VITE_NEAR_NETWORK === "mainnet" ? "mainnet" : "testnet") as "testnet" | "mainnet";
+// archived builds (src/modes.ts) never call NEAR; their explorer links point at the mainnet history
+const NET = (env.VITE_NEAR_NETWORK === "mainnet" || (ARCHIVED && env.VITE_NEAR_NETWORK !== "testnet") ? "mainnet" : "testnet") as "testnet" | "mainnet";
 const DEFAULTS = {
   relayer: env.VITE_RELAYER_URL ?? "http://127.0.0.1:8788",
   rpc: env.VITE_NEAR_RPC ?? NETWORK_DEFAULTS[NET].rpc,

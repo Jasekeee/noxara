@@ -10,27 +10,39 @@
   <a href="https://github.com/Jasekeee/noxara/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Jasekeee/noxara/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://nearblocks.io/address/noxara.near"><img alt="NEAR mainnet: noxara.near" src="https://img.shields.io/badge/NEAR%20mainnet-noxara.near-00ec97?logo=near&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <a href="https://playnoxara.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-playnoxara.vercel.app-ffcf3a"></a>
+  <a href="https://playnoxara.vercel.app"><img alt="Practice build" src="https://img.shields.io/badge/practice%20build-playnoxara.vercel.app-ffcf3a"></a>
+  <img alt="Status: archived" src="https://img.shields.io/badge/status-archived-lightgrey">
 </p>
 
-<p align="center"><b>▶ Play now: <a href="https://playnoxara.vercel.app">https://playnoxara.vercel.app</a></b> (no wallet, no sign-up)</p>
+> **Status: archived after the NEAR Hackathon.** Ranked play closed early on 2026-11-29, after judging ended; no player NEAR was at stake (every storage deposit was paid by the project's own relayer). On-chain features were live on NEAR mainnet from 2026-11-14 to 2026-11-29; the transactions below stay on chain. The site is now a practice-only build: no wallet, no relayer, no calls to NEAR. The mainnet contract is being wound down and its storage NEAR returned to the owner.
 
-<!-- TRAILER: thumbnail docs/media/trailer-thumb.png linking to the X video, added after posting -->
+<p align="center"><b>▶ Play the practice build: <a href="https://playnoxara.vercel.app">https://playnoxara.vercel.app</a></b> (no wallet, no sign-up)</p>
 
 A 3-minute top-down battle royale on a tiny island at dusk: you against **9 AI fighters that are persistent characters with their own NEAR wallets**. They pay to enter, keep what they win, buy upgrades that change how they fight, and retire when they go broke; a rookie takes the empty slot. The richest one carries a bounty. Fans can own shares of a fighter and earn from its profit. No dev patch needed: the economy moves on its own.
 
-Track: **Games** (NEAR HACKATHON). Status: **live on NEAR mainnet since 2026-11-14**: contract [`noxara.near`](https://nearblocks.io/address/noxara.near), deploy tx [`BmMiB9cc…`](https://nearblocks.io/txns/BmMiB9ccNQcWkGnFZxCLMG8VQRn7GDBGT1EHXK2r26H6), current code sha256 `2c85142b3afd34b40a52fe68864bb3fb3fd4c1cf6387edc69c69d869330f7db9` (season-extension upgrade; first release `d734724f07c8…`). The testnet build (`royale.br-7e8492.testnet`) stays up as the rehearsal environment. Every match is seeded on chain, re-verified by replaying its inputs, and settled on chain. Token: **Nox (NOX)**, play-money only.
+Track: **Games** (NEAR HACKATHON). Token: **Nox (NOX)**, play-money only.
 
-Ranked (on-chain) play: until **2026-12-15 00:00 UTC** (extended by a reviewed contract upgrade on 2026-11-14, tx [`BRLkqYPr…`](https://nearblocks.io/txns/BRLkqYPrbmXUQbwzhaUPC5AmM7SWa9ybd31z8UbQp63k); code sha256 `2c85142b…`).
+## What ran on NEAR mainnet (2026-11-14 to 2026-11-29)
+Every ranked match was seeded on chain, re-verified by replaying its inputs, and settled on chain. These transactions stay on chain for good:
 
-Practice modes (Training Island, `?offline`) are always available. After the ranked window there is an exit window (players reclaim deposits); the owner can tear the contract down from 2026-12-20 (time-locked in the contract; see [`docs/MAINNET.md`](docs/MAINNET.md)).
+| What | Transaction / account |
+|---|---|
+| Game contract (game + NOX token + fighter shares in one contract) | [`noxara.near`](https://nearblocks.io/address/noxara.near) |
+| Deploy + `new()` in one atomic transaction (2026-11-14) | [`BmMiB9cc…`](https://nearblocks.io/txns/BmMiB9ccNQcWkGnFZxCLMG8VQRn7GDBGT1EHXK2r26H6) |
+| Relayer / match-server account created | [`3DSx9oNd…`](https://nearblocks.io/txns/3DSx9oNdeC66CpdjC4pLgDqFq4WKbnnQ8rQ7PF1Sty5h) |
+| Reviewed season-extension upgrade, code sha256 `2c85142b…` (first release `d734724f…`) | [`BRLkqYPr…`](https://nearblocks.io/txns/BRLkqYPrbmXUQbwzhaUPC5AmM7SWa9ybd31z8UbQp63k) |
+| A settled match (`settle_match`: placements, kills, result hash, input-log hash) | [`3fBKspfL…`](https://nearblocks.io/txns/3fBKspfLP66JFX3WvXFQ3QGk37rmKi3Jqb8s2FNgaJKM) |
+| Nine keyless AI fighters + the House (no access keys: only contract rules moved their NOX) | [`brindle.noxara.near`](https://nearblocks.io/address/brindle.noxara.near), [`tallow.noxara.near`](https://nearblocks.io/address/tallow.noxara.near), … |
 
-## 60-second judge path
+Totals read from the contract on 2026-11-29: 21 matches started, 10 settled, 2,900 NOX minted at genesis and nothing minted after it. The testnet rehearsal contract (`royale.br-7e8492.testnet`) was the staging environment.
+
+## 60-second judge path (as it worked during judging)
+Today the site is practice-only: press **PLAY** and the match runs entirely in your browser. During judging it worked like this:
 1. Open **https://playnoxara.vercel.app** and press **PLAY** as a guest (WASD to move, click to fire; on a phone: left stick moves, drag the right stick to aim).
 2. Play the 3-minute match (or press **TRAINING ISLAND** for an easier warm-up). Win, or just finish.
 3. On the end screen the ledger shows every fighter's wallet change, then **Verified** once the match is settled on chain.
 4. Open the settlement on NearBlocks, for example [`3fBKspfL…`](https://nearblocks.io/txns/3fBKspfLP66JFX3WvXFQ3QGk37rmKi3Jqb8s2FNgaJKM): a real `settle_match` call to `noxara.near` carrying the placements, kills, result hash and input-log hash [verified, NearBlocks API, 2026-11-14].
-5. Re-check it yourself: `npm ci && npm ci --prefix relayer && npm ci --prefix scripts && npm run verify` (11 checks against live mainnet).
+5. Re-check it yourself: `npm ci && npm ci --prefix relayer && npm ci --prefix scripts && npm run verify` (11 checks against live mainnet; this stops passing once the contract is wound down).
 
 Every control and screen, with what you should see: [`docs/GAMEPLAY.md`](docs/GAMEPLAY.md).
 
@@ -60,7 +72,7 @@ flowchart LR
   C --- N["9 keyless bot accounts<br/>name.noxara.near + House"]
   C --- G["Guest accounts<br/>g-hex.noxara.near"]
 ```
-Server: https://noxara-production.up.railway.app (`/api/health`). The same TypeScript sim (`src/sim/`) runs in the browser and in Node, so the server's replay equals what the player saw.
+The match + relay server ran on Railway during judging and is retired. The same TypeScript sim (`src/sim/`) runs in the browser and in Node, so the server's replay equals what the player saw.
 
 ## Economy in 6 bullets
 - **Closed loop:** 2,900 NOX minted at genesis, nothing minted since by economy v2; every reward is paid from NOX collected earlier. `npm run verify` checks mainnet minted = 2,900 NOX. (The testnet rehearsal contract shows 3,150 minted: 250 came from the old v1 economy before its upgrade.)
@@ -78,7 +90,7 @@ Guests play everything but earn **zero** NOX; only signed-in NEAR accounts can e
 ## Trust model (honest)
 - **The server computes, the chain records, anyone can re-verify.** Settlement proves the result is consistent with the recorded inputs, not that a human played them. Every settlement stores its input-log hash; `npm run verify-match <file>` replays a match offline.
 - **Public seed limitation:** the seed is public after `start_match` and the sim is deterministic, so the server's real-time check is the main defense against offline-searched inputs. Commit-reveal seeds are on the roadmap.
-- **The owner keeps the contract's full-access key** during judging so bugs can be fixed (`migrate`). A code upgrade could in principle change these rules, so this is a trust assumption until the key is removed [verified from source; key status per [`docs/MAINNET.md`](docs/MAINNET.md)].
+- **The owner kept the contract's full-access key** during judging so bugs could be fixed (`migrate`). A code upgrade could in principle change these rules, which was a trust assumption [verified from source; key status per [`docs/MAINNET.md`](docs/MAINNET.md)]. After judging, that key is what lets the owner wind the contract down early and return its storage NEAR.
 - **Match server is a single trusted operator today**; running it inside a TEE is on the roadmap.
 
 <details>
@@ -102,22 +114,22 @@ Run from a fresh clone. Durations measured on a laptop with a warm Rust cache; m
 |---|---|
 | `npm ci && npm ci --prefix relayer && npm ci --prefix scripts` | Dependencies installed (about 5 s with a warm npm cache) |
 | `npm test` | Unit tests pass: determinism, replay, bots, storm, chests, bushes, progression (90 tests in 7 files, about 45 s) |
-| `npm run verify` | `11 passed, 0 failed` against live mainnet: code hash = audited build, keyless bots, settled match, nothing minted after genesis (about 90 s) |
+| `npm run verify` | During judging: `11 passed, 0 failed` against live mainnet (code hash = audited build, keyless bots, settled match, nothing minted after genesis). Fails once the contract is wound down |
 | `npm run verify-match matches/demo-1.json` | PASS: the result is reproduced from the input log (about 1 s) |
 | `(cd contracts/royale && cargo test --lib)` | `115 passed; 0 failed` (about 8 s of tests; a first cold build of the dependencies took about 6 min) |
 | `node scripts/build-contract.ts`, then `(cd contracts/royale && cargo test --test sandbox --test anchor)` | The contract builds (about 40 s); sandbox tests pass: 17 passed + 1 passed, 0 failed (about 3 min) |
 | `npm run verify:testnet` | The same chain checks against the testnet rehearsal contract |
 | `npm run sim -- 300` | 300 bot-only matches: no personality wins more than 40% |
-| `npm run test:e2e` | A guest plays a full match on desktop and phone, 0 console errors, axe accessibility |
+| `VITE_ARCHIVED=0 npm run dev` | The hackathon build (relayer, Daily, Challenge a friend) against a local relayer; the default build is the archived practice-only one |
+| `npm run test:e2e` | A guest plays a full match on desktop and phone, 0 console errors, axe accessibility (runs the hackathon build, `VITE_ARCHIVED=0`) |
 | `npm test --prefix relayer` | Match server, relayer, challenge and daily-tournament tests |
 
-## Roadmap
+## Roadmap (as planned during the hackathon; the project is archived)
 - **Online** (title-screen mode, coming soon): live matchmaking against real opponents.
 - **3v3 teams** (online, coming soon): squad up with friends.
 - **Ranked NEAR arenas** (coming soon): ladder matches between real NEAR accounts, seasonal NEAR prizes.
 - **Commit-reveal seeds**: remove the public-seed limitation above.
 - **TEE match server**: remove the single trusted operator.
-- **Weekly Bounty Cup** (promo, live on the title screen): free entry, no wagering; top 3 signed-in NEAR accounts on the weekly leaderboard win NEAR prizes, paid manually after the week closes. NOX is not a prize.
 - No real-money wagering anywhere; NOX is play-money and is not launched or traded ([`docs/DECISIONS.md`](docs/DECISIONS.md)). Later ideas: cosmetics shop, battle pass, sponsored tournaments.
 
 ## How it is built
@@ -132,4 +144,3 @@ NOXARA was built with Claude Code (Anthropic's coding agent), directed by the pr
 - Code: MIT ([`LICENSE`](LICENSE)).
 - 3D models: **Kenney** Mini Characters, Blaster Kit, Nature Kit (CC0, [kenney.nl](https://www.kenney.nl); licence texts in `public/licenses/`).
 - Fonts: system font stacks only (Avenir Next / Nunito / Segoe UI, no webfont files are shipped). Sounds are synthesized in code.
-- Trailer music: see [`docs/media/CREDITS.md`](docs/media/CREDITS.md).

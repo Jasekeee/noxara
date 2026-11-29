@@ -9,6 +9,7 @@ import { h, icon } from "./dom";
 import { countdown, mmss, renderDaily } from "./tournament";
 import { renderRewards } from "./rewards";
 import "./social.css";
+import { ARCHIVED } from "../modes";
 
 export interface SocialDeps {
   /** the finished match's record (null while a match is running) */
@@ -75,7 +76,8 @@ export class Social {
       void this.openDaily();
     });
     const board = $("nav-board");
-    if (board?.parentElement) board.parentElement.insertBefore(chip, board);
+    // archived build: Daily and Challenge a friend need the (retired) server, so they don't appear at all
+    if (board?.parentElement && !ARCHIVED) board.parentElement.insertBefore(chip, board);
     this.banner = h("div", "sc-banner sc-hidden");
     this.banner.id = "challenge-banner";
     this.banner.setAttribute("role", "status");
@@ -121,7 +123,7 @@ export class Social {
     });
 
     // ?challenge=<id>
-    const id = new URLSearchParams(location.search).get("challenge");
+    const id = ARCHIVED ? null : new URLSearchParams(location.search).get("challenge");
     if (id && /^[a-z2-7]{8}$/.test(id)) {
       this.ctxId = id;
       this.ctxP = this.loadChallenge(id);
@@ -162,7 +164,7 @@ export class Social {
   endShown(over: boolean) {
     // a training-island run (easy bots) or a Big Island run can't be a challenge: the server replays challenges without those fields
     const cfg = this.d.getRecord()?.cfg;
-    this.challengeBtn.classList.toggle("sc-hidden", !over || !cfg || cfg.training === true || cfg.map === "big");
+    this.challengeBtn.classList.toggle("sc-hidden", ARCHIVED || !over || !cfg || cfg.training === true || cfg.map === "big");
   }
 
   // ------------------------------------------------------------------ helpers

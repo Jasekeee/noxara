@@ -22,7 +22,8 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
   ],
   webServer: {
-    command: `npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
+    // the suite tests the hackathon build (relayer, Daily, Challenge); the archived default is practice-only
+    command: `VITE_ARCHIVED=0 npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
     // /@vite/client answers 200 on any Vite dev server, even before index.html exists
     url: `http://127.0.0.1:${PORT}/@vite/client`,
     reuseExistingServer: true,

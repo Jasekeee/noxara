@@ -1,6 +1,6 @@
 // Title menu: mode selector (what PLAY does), the How-to-play sheet and the Weekly Bounty Cup card.
 // Plain DOM, no three.js: main.ts initialises it at first paint so the menu works while the 3D loads.
-import { BIG_ISLAND_ENABLED } from "../modes";
+import { ARCHIVE_NOTE, ARCHIVED, BIG_ISLAND_ENABLED } from "../modes";
 import { CUP, renderCup } from "./cup";
 import { h } from "./dom";
 
@@ -155,5 +155,24 @@ export function initTitleMenu() {
   });
   document.getElementById("howto-btn")?.addEventListener("click", () => openSheet("HOW TO PLAY", howTo()));
   const cup = document.getElementById("cup");
+  if (ARCHIVED) {
+    archiveTitle();
+    cup?.remove(); // the Weekly Cup promised NEAR prizes: not in the archived build
+    return;
+  }
   if (cup) renderCup(cup, () => (boardOpener ?? (() => document.getElementById("nav-board")?.click()))(), () => openSheet("WEEKLY BOUNTY CUP: RULES", cupRules()));
+}
+
+/** Archived build: an honest banner under the tagline, a "Practice build" pill, no wallet promises. */
+function archiveTitle() {
+  const note = h("p", "archive-note", ARCHIVE_NOTE + " Ranked play closed after judging; this build is practice only.");
+  note.id = "archive-note";
+  document.querySelector(".title-inner .tag")?.insertAdjacentElement("afterend", note);
+  const pill = document.getElementById("net-mode");
+  if (pill) {
+    pill.textContent = "Practice build";
+    pill.title = "Hackathon build: practice only. Nothing is recorded on chain.";
+  }
+  const sub = document.querySelector(".lobby-sub");
+  if (sub) sub.textContent = "9 AI fighters. Rob the richest.";
 }

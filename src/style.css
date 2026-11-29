@@ -1084,3 +1084,6 @@ a.lg-verified:hover { background: rgba(62,240,192,.24); }
 @media (prefers-reduced-motion: reduce) { .dl-card { animation: none; } }
 .dropping { background: rgba(14,11,30,.82); backdrop-filter: blur(3px); }
 .drop-inner { background: rgba(21,17,43,.96); }
+
+/* archived portfolio build (src/modes.ts ARCHIVED) */
+.archive-note { margin: 8px auto 0; max-width: 560px; padding: 8px 14px; border-radius: 12px; background: rgba(21,17,43,.82); border: 1px solid rgba(255,207,58,.55); font: 700 13px/1.4 var(--font); text-align: center; text-wrap: balance; }
