@@ -81,7 +81,10 @@ console.log(JSON.stringify({
   full_access_keys_on_chain: keys,
   cleaner: { bytes: cleaner.length, sha256: CLEANER_SHA256, code_hash: cleanerHash },
   keep_on_account: fmt(KEEP),
-  expected_to_beneficiary: `about ${fmt(balance - KEEP)} (minus a little gas)`,
+  // NEAR parks the prepaid gas at a pessimistic price (~10x for 20 Tgas = 0.02 NEAR) while the call runs; the refund
+  // lands back on the account afterwards (rehearsals: ~0.035 NEAR left, 0.0211 less to the beneficiary)
+  expected_to_beneficiary: `about ${fmt(balance - KEEP - 2n * 10n ** 22n - 10n ** 21n)}`,
+  expected_left_on_account: "about 0.035 NEAR (keep + gas refund; storage needs 0.00978)",
   steps: [`ONE tx signed by ${ACCOUNT}: DeployContract(cleaner, ${cleaner.length} B) + clean(${values.length} keys, keep ${fmt(KEEP)}) -> transfer to ${BENEFICIARY}`],
 }, null, 2));
 if (!has("check-key") && !has("send")) {
